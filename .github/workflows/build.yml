@@ -1,0 +1,70 @@
+name: Build MCP
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run sync-docs
+      - run: npm run build
+      - run: npm test
+      - name: Package the compiled server
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [[ "$RELEASE_TAG" != "v$version" ]]; then
+            echo "Tag $RELEASE_TAG must match package.json version v$version."
+            exit 1
+          fi
+
+          tar -czf "animejs-mcp-$RELEASE_TAG.tar.gz" \
+            --exclude=dist/data/docs-corpus.json --exclude=dist/data/easings.json \
+            dist fonts scripts/sync-docs.mjs package.json package-lock.json README.md
+      - uses: actions/upload-artifact@v4
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: release-archive
+          path: animejs-mcp-*.tar.gz
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-archive
+      - name: Publish to GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          archive="animejs-mcp-$RELEASE_TAG.tar.gz"
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release view "$RELEASE_TAG" --json assets \
+              --jq '.assets[].name' | grep -Fx "$archive"
+            exit
+          fi
+          gh release create "$RELEASE_TAG" "$archive" --verify-tag --generate-notes
