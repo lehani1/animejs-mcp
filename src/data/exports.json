@@ -1,0 +1,284 @@
+{
+  "version": "4.5.0",
+  "exports": {
+    "animejs": {
+      "subpath": ".",
+      "types": "./dist/modules/index.d.ts",
+      "symbols": [
+        "$",
+        "Animatable",
+        "AutoLayout",
+        "Draggable",
+        "JSAnimation",
+        "Scope",
+        "ScrollObserver",
+        "Spring",
+        "TextSplitter",
+        "Timeline",
+        "Timer",
+        "WAAPIAnimation",
+        "addChild",
+        "animate",
+        "clamp",
+        "cleanInlineStyles",
+        "createAnimatable",
+        "createDraggable",
+        "createDrawable",
+        "createLayout",
+        "createMotionPath",
+        "createScope",
+        "createSeededRandom",
+        "createSpring",
+        "createTimeline",
+        "createTimer",
+        "cubicBezier",
+        "damp",
+        "degToRad",
+        "eases",
+        "easings",
+        "engine",
+        "forEachChildren",
+        "get",
+        "globals",
+        "irregular",
+        "keepTime",
+        "lerp",
+        "linear",
+        "mapRange",
+        "morphTo",
+        "onScroll",
+        "padEnd",
+        "padStart",
+        "radToDeg",
+        "random",
+        "randomPick",
+        "remove",
+        "removeChild",
+        "round",
+        "roundPad",
+        "scrambleText",
+        "scrollContainers",
+        "set",
+        "shuffle",
+        "snap",
+        "split",
+        "splitText",
+        "spring",
+        "stagger",
+        "steps",
+        "svg",
+        "sync",
+        "text",
+        "utils",
+        "waapi",
+        "wrap"
+      ]
+    },
+    "animejs/timer": {
+      "subpath": "./timer",
+      "types": "./dist/modules/timer/index.d.ts",
+      "symbols": [
+        "Timer",
+        "createTimer"
+      ]
+    },
+    "animejs/animation": {
+      "subpath": "./animation",
+      "types": "./dist/modules/animation/index.d.ts",
+      "symbols": [
+        "JSAnimation",
+        "animate"
+      ]
+    },
+    "animejs/timeline": {
+      "subpath": "./timeline",
+      "types": "./dist/modules/timeline/index.d.ts",
+      "symbols": [
+        "Timeline",
+        "createTimeline"
+      ]
+    },
+    "animejs/animatable": {
+      "subpath": "./animatable",
+      "types": "./dist/modules/animatable/index.d.ts",
+      "symbols": [
+        "Animatable",
+        "createAnimatable"
+      ]
+    },
+    "animejs/draggable": {
+      "subpath": "./draggable",
+      "types": "./dist/modules/draggable/index.d.ts",
+      "symbols": [
+        "Draggable",
+        "createDraggable"
+      ]
+    },
+    "animejs/scope": {
+      "subpath": "./scope",
+      "types": "./dist/modules/scope/index.d.ts",
+      "symbols": [
+        "Scope",
+        "createScope"
+      ]
+    },
+    "animejs/engine": {
+      "subpath": "./engine",
+      "types": "./dist/modules/engine/index.d.ts",
+      "symbols": [
+        "engine"
+      ]
+    },
+    "animejs/events": {
+      "subpath": "./events",
+      "types": "./dist/modules/events/index.d.ts",
+      "symbols": [
+        "ScrollObserver",
+        "onScroll",
+        "scrollContainers"
+      ]
+    },
+    "animejs/layout": {
+      "subpath": "./layout",
+      "types": "./dist/modules/layout/index.d.ts",
+      "symbols": [
+        "AutoLayout",
+        "createLayout"
+      ]
+    },
+    "animejs/easings": {
+      "subpath": "./easings",
+      "types": "./dist/modules/easings/index.d.ts",
+      "symbols": [
+        "Spring",
+        "createSpring",
+        "cubicBezier",
+        "eases",
+        "irregular",
+        "linear",
+        "spring",
+        "steps"
+      ]
+    },
+    "animejs/easings/eases": {
+      "subpath": "./easings/eases",
+      "types": "./dist/modules/easings/eases/index.d.ts",
+      "symbols": [
+        "eases"
+      ]
+    },
+    "animejs/easings/linear": {
+      "subpath": "./easings/linear",
+      "types": "./dist/modules/easings/linear/index.d.ts",
+      "symbols": [
+        "linear"
+      ]
+    },
+    "animejs/easings/steps": {
+      "subpath": "./easings/steps",
+      "types": "./dist/modules/easings/steps/index.d.ts",
+      "symbols": [
+        "steps"
+      ]
+    },
+    "animejs/easings/irregular": {
+      "subpath": "./easings/irregular",
+      "types": "./dist/modules/easings/irregular/index.d.ts",
+      "symbols": [
+        "irregular"
+      ]
+    },
+    "animejs/easings/cubic-bezier": {
+      "subpath": "./easings/cubic-bezier",
+      "types": "./dist/modules/easings/cubic-bezier/index.d.ts",
+      "symbols": [
+        "cubicBezier"
+      ]
+    },
+    "animejs/easings/spring": {
+      "subpath": "./easings/spring",
+      "types": "./dist/modules/easings/spring/index.d.ts",
+      "symbols": [
+        "Spring",
+        "createSpring",
+        "spring"
+      ]
+    },
+    "animejs/utils": {
+      "subpath": "./utils",
+      "types": "./dist/modules/utils/index.d.ts",
+      "symbols": [
+        "$",
+        "addChild",
+        "clamp",
+        "cleanInlineStyles",
+        "createSeededRandom",
+        "damp",
+        "degToRad",
+        "forEachChildren",
+        "get",
+        "keepTime",
+        "lerp",
+        "mapRange",
+        "padEnd",
+        "padStart",
+        "radToDeg",
+        "random",
+        "randomPick",
+        "remove",
+        "removeChild",
+        "round",
+        "roundPad",
+        "set",
+        "shuffle",
+        "snap",
+        "stagger",
+        "sync",
+        "wrap"
+      ]
+    },
+    "animejs/svg": {
+      "subpath": "./svg",
+      "types": "./dist/modules/svg/index.d.ts",
+      "symbols": [
+        "createDrawable",
+        "createMotionPath",
+        "morphTo"
+      ]
+    },
+    "animejs/text": {
+      "subpath": "./text",
+      "types": "./dist/modules/text/index.d.ts",
+      "symbols": [
+        "TextSplitter",
+        "scrambleText",
+        "split",
+        "splitText"
+      ]
+    },
+    "animejs/waapi": {
+      "subpath": "./waapi",
+      "types": "./dist/modules/waapi/index.d.ts",
+      "symbols": [
+        "WAAPIAnimation",
+        "waapi"
+      ]
+    },
+    "animejs/adapters": {
+      "subpath": "./adapters",
+      "types": "./dist/modules/adapters/index.d.ts",
+      "symbols": [
+        "registerAdapter"
+      ]
+    },
+    "animejs/adapters/three": {
+      "subpath": "./adapters/three",
+      "types": "./dist/modules/adapters/three/index.d.ts",
+      "symbols": [
+        "commitChanges",
+        "getInstances",
+        "threeAdapter"
+      ]
+    }
+  }
+}

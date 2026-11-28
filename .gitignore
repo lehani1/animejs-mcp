@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.DS_Store
+*.log
+/Agents.md
+/decisions.tsv
+/implementation-log.md
+/rocket-launch/
+/src/data/docs-corpus.json
+/src/data/easings.json
